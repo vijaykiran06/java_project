@@ -47,9 +47,9 @@ JanSeva AI is structured as a modern, decoupled multi-service system:
    - Accurately distinguishes road damage from illegal parking, vehicle blockage, and traffic congestion.
 
 3. **Modern React Frontend (`frontend/`)**:
-   - Built with **React 18**, **Vite 6**, **Lucide-React**, and clean responsive styles.
-   - Interactive conversational AI Grievance Assistant with voice and text input.
-   - Real-time previews, tracking timelines, GIS location mapping, and officer dashboards.
+   - Built with **React 18**, **Vite 6**, **Lucide-React**, and a full-width white & green civic design system (`#FFFFFF`, `#F4F8F5`, `#166534`, `#15803D`, `#DCFCE7`) paired with real-world civic infrastructure imagery.
+   - Public civic landing page at `/` (`http://localhost:3000/`) with role-based dashboards at `/dashboard` after login (`CitizenDashboard`, `OfficerDashboard`, `AdminDashboard`).
+   - Interactive conversational **AI Grievance Assistant** (`/citizen/grievance/new`) with voice and text input, **Citizen Profile & Jurisdiction Portal** (`/profile`), tracking timelines, GIS hotspot mapping, and 24-hour SLA countdowns.
 
 ---
 
@@ -88,7 +88,7 @@ cd frontend
 npm install
 npm run dev
 ```
-*Access the application in your browser at `http://localhost:5173`.*
+*Access the application in your browser at `http://localhost:3000` (landing page) and `/dashboard` (after sign-in).*
 
 ---
 
@@ -125,6 +125,7 @@ npm run build
 | `POST` | `/api/auth/register` | Public | Register new citizen account |
 | `POST` | `/api/auth/login` | Public | Authenticate user & return JWT token |
 | `GET` | `/api/auth/me` | Authenticated | Get current authenticated user profile |
+| `PUT` | `/api/auth/profile` | Authenticated | Update user name, phone, municipal zone, or password |
 | `POST` | `/api/ai/parse-complaint` | Authenticated | Conversational AI multi-turn grievance extraction |
 | `POST` | `/api/ai/admin-assistant` | Officer / Admin | Database-grounded analytics queries |
 | `POST` | `/api/grievances` | Citizen | Submit verified civic grievance |
@@ -144,7 +145,7 @@ npm run build
 jansevai/
 │
 ├── frontend/                        # React 18 + Vite frontend
-│   ├── src/                         # Components, pages, context
+│   ├── src/                         # Components, pages, context, constants
 │   ├── public/                      # Static assets
 │   └── package.json                 # Frontend dependencies & scripts
 │
@@ -159,6 +160,21 @@ jansevai/
 ├── data/                            # Database storage and backups
 ├── ml/                              # Standalone Python model training scripts
 ├── scripts/                         # Database migration scripts
+├── start-project.bat                # One-click Windows launcher for all 3 tiers
+├── JanSeva_AI_Final_Project_Report.docx  # UCS553 Final Report (with UML diagrams)
+├── JanSeva_AI_Final_Project_Report.md    # Markdown report with Mermaid diagrams
 ├── .gitignore                       # Git ignore configuration
 └── README.md                        # Master project documentation
 ```
+
+---
+
+## 👥 Team & Project Documentation
+
+Developed for **UCS553: Enterprise Web Application** (Computer Science & Engineering Department, Thapar Institute of Engineering and Technology, Patiala):
+
+- **Vijaykiran** — Full-Stack Architecture, Java Spring Boot Backend, Supabase Migration & UI/UX
+- **Pratham** — Python FastAPI ML Pipeline, NLP Classification & Safety Override Engine
+- **Keshav** — React Frontend Dashboards, SLA Telemetry, GIS & API Integration
+
+📄 Full documentation with Architecture, Use Case, Class, Activity, and ER diagrams is available in [JanSeva_AI_Final_Project_Report.docx](JanSeva_AI_Final_Project_Report.docx) and [JanSeva_AI_Final_Project_Report.md](JanSeva_AI_Final_Project_Report.md).
