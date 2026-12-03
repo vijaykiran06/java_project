@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import { CIVIC_IMAGES } from "../constants/civicImages";
 import {
   Shield,
   MessageSquare,
@@ -29,12 +30,12 @@ import {
 } from "lucide-react";
 
 const DEPARTMENTS = [
-  { name: "Water Supply & Sewerage", icon: Droplets, color: "#15803D", sub: "Pipeline bursts, contaminated water, low pressure" },
-  { name: "Public Works & Roads", icon: Building2, color: "#166534", sub: "Potholes, broken footpaths, drainage overflow" },
-  { name: "Sanitation & Waste", icon: Trash2, color: "#15803D", sub: "Garbage collection, overflowing dumpsters, sweeping" },
-  { name: "Electricity & Streetlights", icon: Lightbulb, color: "#B45309", sub: "Blackout zones, broken streetlights, transformer spark" },
-  { name: "Traffic & Urban Mobility", icon: Car, color: "#1F2937", sub: "Illegal parking, signal failure, bottleneck clearance" },
-  { name: "Parks & Urban Forestry", icon: Trees, color: "#15803D", sub: "Fallen trees, park maintenance, encroachment" },
+  { name: "Water Supply & Sewerage", icon: Droplets, color: "#15803D", sub: "Pipeline bursts, contaminated water, low pressure", image: CIVIC_IMAGES.waterSupply },
+  { name: "Public Works & Roads", icon: Building2, color: "#166534", sub: "Potholes, broken footpaths, drainage overflow", image: CIVIC_IMAGES.publicWorks },
+  { name: "Sanitation & Waste", icon: Trash2, color: "#15803D", sub: "Garbage collection, overflowing dumpsters, sweeping", image: CIVIC_IMAGES.sanitation },
+  { name: "Electricity & Streetlights", icon: Lightbulb, color: "#B45309", sub: "Blackout zones, broken streetlights, transformer spark", image: CIVIC_IMAGES.electricity },
+  { name: "Traffic & Urban Mobility", icon: Car, color: "#1F2937", sub: "Illegal parking, signal failure, bottleneck clearance", image: CIVIC_IMAGES.trafficMobility },
+  { name: "Parks & Urban Forestry", icon: Trees, color: "#15803D", sub: "Fallen trees, park maintenance, encroachment", image: CIVIC_IMAGES.parksForestry },
 ];
 
 const LIVE_GRIEVANCES = [
@@ -74,7 +75,7 @@ export default function HomePage() {
   const handleQuickDemo = async (email) => {
     try {
       await login(email, "password123");
-      navigate("/");
+      navigate("/dashboard");
     } catch (e) {
       console.error(e);
       navigate("/login");
@@ -93,9 +94,9 @@ export default function HomePage() {
         boxShadow: "var(--shadow-xs)"
       }}>
         <div style={{
-          maxWidth: "1320px",
+          maxWidth: "100%",
           margin: "0 auto",
-          padding: "0 1.5rem",
+          padding: "0 2.5rem",
           height: "72px",
           display: "flex",
           alignItems: "center",
@@ -151,7 +152,7 @@ export default function HomePage() {
             </div>
 
             {user ? (
-              <button onClick={() => navigate("/")} className="btn btn-primary btn-sm">
+              <button onClick={() => navigate("/dashboard")} className="btn btn-primary btn-sm">
                 <LayoutDashboard size={15} />
                 <span>My Dashboard</span>
               </button>
@@ -171,8 +172,8 @@ export default function HomePage() {
       </header>
 
       {/* ── HERO SECTION: HUMAN-DESIGNED CIVIC OVERVIEW ── */}
-      <section style={{ maxWidth: "1320px", margin: "0 auto", padding: "3rem 1.5rem 2.5rem" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1.15fr 0.85fr", gap: "2.5rem", alignItems: "center" }} className="assistant-layout-grid">
+      <section style={{ maxWidth: "100%", margin: "0 auto", padding: "2.5rem 2.5rem 2.5rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: "2.5rem", alignItems: "center" }} className="assistant-layout-grid">
           {/* Left Column: Purpose & Immediate Action */}
           <div>
             <div style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", padding: "0.3rem 0.85rem", backgroundColor: "var(--green-pale)", border: "1px solid var(--green-border)", borderRadius: "9999px", fontSize: "0.76rem", fontWeight: "700", color: "var(--green-forest)", marginBottom: "1.25rem", letterSpacing: "0.03em" }}>
@@ -231,8 +232,31 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right Column: Live Grievance Telemetry Preview Card (Figma Frame 2 & 5) */}
-          <div className="card" style={{ padding: "1.75rem", border: "1.5px solid var(--border)", boxShadow: "var(--shadow-lg)", background: "var(--white)" }}>
+          {/* Right Column: Civic Visual Showcase + Live Grievance Telemetry Preview Card */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <div style={{ position: "relative", height: "165px", borderRadius: "var(--radius-xl)", overflow: "hidden", border: "1.5px solid var(--border)", boxShadow: "var(--shadow-md)" }}>
+              <img
+                src={CIVIC_IMAGES.delhiSkyline}
+                alt="New Delhi Civic Infrastructure"
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,83,45,0.12) 0%, rgba(20,83,45,0.88) 100%)" }} />
+              <div style={{ position: "absolute", bottom: "1rem", left: "1.25rem", right: "1.25rem", display: "flex", justifyContent: "space-between", alignItems: "flex-end", color: "#FFFFFF" }}>
+                <div>
+                  <div style={{ fontSize: "0.7rem", fontWeight: 700, color: "#BBF7D0", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                    Connected Municipal Network
+                  </div>
+                  <div style={{ fontFamily: "var(--font-heading)", fontSize: "1.1rem", fontWeight: 800 }}>
+                    New Delhi Smart Civic Command
+                  </div>
+                </div>
+                <span style={{ fontSize: "0.72rem", fontWeight: 700, background: "rgba(255,255,255,0.18)", backdropFilter: "blur(6px)", padding: "0.25rem 0.65rem", borderRadius: "9999px", border: "1px solid rgba(255,255,255,0.3)" }}>
+                  ● 24h SLA Active
+                </span>
+              </div>
+            </div>
+
+            <div className="card" style={{ padding: "1.5rem", border: "1.5px solid var(--border)", boxShadow: "var(--shadow-lg)", background: "var(--white)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem", paddingBottom: "0.85rem", borderBottom: "1px solid var(--border)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <span className="pulse-dot"></span>
@@ -296,12 +320,13 @@ export default function HomePage() {
               </button>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
       {/* ── 3-STEP CIVIC RESOLUTION PROCESS (Figma Frame 3) ── */}
-      <section style={{ backgroundColor: "var(--white)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", padding: "4rem 1.5rem" }}>
-        <div style={{ maxWidth: "1320px", margin: "0 auto" }}>
+      <section style={{ backgroundColor: "var(--white)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", padding: "4rem 2.5rem" }}>
+        <div style={{ maxWidth: "100%", margin: "0 auto" }}>
           <div style={{ textAlign: "center", maxWidth: "620px", margin: "0 auto 3rem" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.75rem", fontWeight: "700", color: "var(--green-primary)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem" }}>
               <Zap size={14} />
@@ -316,47 +341,65 @@ export default function HomePage() {
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.75rem" }} className="assistant-layout-grid">
-            <div className="card" style={{ padding: "1.75rem", border: "1px solid var(--border)", background: "var(--bg-soft)" }}>
-              <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "var(--green-pale)", color: "var(--green-forest)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "1.1rem", marginBottom: "1.25rem" }}>
-                01
+            <div className="card" style={{ padding: 0, overflow: "hidden", border: "1px solid var(--border)", background: "var(--bg-soft)" }}>
+              <div style={{ position: "relative", height: "140px" }}>
+                <img src={CIVIC_IMAGES.cityGrid} alt="Conversational Intake" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,83,45,0.05) 0%, rgba(20,83,45,0.7) 100%)" }} />
+                <div style={{ position: "absolute", bottom: "0.75rem", left: "1rem", width: "36px", height: "36px", borderRadius: "10px", background: "var(--white)", color: "var(--green-forest)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "1rem", boxShadow: "var(--shadow-sm)" }}>
+                  01
+                </div>
               </div>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: "800", color: "var(--text-primary)", marginBottom: "0.5rem", fontFamily: "var(--font-heading)" }}>
-                Conversational Intake
-              </h3>
-              <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: "1.55" }}>
-                Citizens report issues in natural English or Hindi via chat or voice. AI extracts locality, urgency, and category automatically.
-              </p>
+              <div style={{ padding: "1.5rem 1.75rem 1.75rem" }}>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: "800", color: "var(--text-primary)", marginBottom: "0.5rem", fontFamily: "var(--font-heading)" }}>
+                  Conversational Intake
+                </h3>
+                <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: "1.55", margin: 0 }}>
+                  Citizens report issues in natural English or Hindi via chat or voice. AI extracts locality, urgency, and category automatically.
+                </p>
+              </div>
             </div>
 
-            <div className="card" style={{ padding: "1.75rem", border: "1px solid var(--border)", background: "var(--bg-soft)" }}>
-              <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "var(--green-pale)", color: "var(--green-forest)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "1.1rem", marginBottom: "1.25rem" }}>
-                02
+            <div className="card" style={{ padding: 0, overflow: "hidden", border: "1px solid var(--border)", background: "var(--bg-soft)" }}>
+              <div style={{ position: "relative", height: "140px" }}>
+                <img src={CIVIC_IMAGES.fieldEngineer} alt="Department Routing & 24h SLA" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,83,45,0.05) 0%, rgba(20,83,45,0.7) 100%)" }} />
+                <div style={{ position: "absolute", bottom: "0.75rem", left: "1rem", width: "36px", height: "36px", borderRadius: "10px", background: "var(--white)", color: "var(--green-forest)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "1rem", boxShadow: "var(--shadow-sm)" }}>
+                  02
+                </div>
               </div>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: "800", color: "var(--text-primary)", marginBottom: "0.5rem", fontFamily: "var(--font-heading)" }}>
-                Department Routing & 24h SLA
-              </h3>
-              <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: "1.55" }}>
-                The request is instantly mapped to the correct municipal ward and officer. A strict 24-hour resolution countdown initiates.
-              </p>
+              <div style={{ padding: "1.5rem 1.75rem 1.75rem" }}>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: "800", color: "var(--text-primary)", marginBottom: "0.5rem", fontFamily: "var(--font-heading)" }}>
+                  Department Routing & 24h SLA
+                </h3>
+                <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: "1.55", margin: 0 }}>
+                  The request is instantly mapped to the correct municipal ward and officer. A strict 24-hour resolution countdown initiates.
+                </p>
+              </div>
             </div>
 
-            <div className="card" style={{ padding: "1.75rem", border: "1px solid var(--border)", background: "var(--bg-soft)" }}>
-              <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "var(--green-pale)", color: "var(--green-forest)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "1.1rem", marginBottom: "1.25rem" }}>
-                03
+            <div className="card" style={{ padding: 0, overflow: "hidden", border: "1px solid var(--border)", background: "var(--bg-soft)" }}>
+              <div style={{ position: "relative", height: "140px" }}>
+                <img src={CIVIC_IMAGES.greenCity} alt="Field Action & Citizen Sign-Off" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,83,45,0.05) 0%, rgba(20,83,45,0.7) 100%)" }} />
+                <div style={{ position: "absolute", bottom: "0.75rem", left: "1rem", width: "36px", height: "36px", borderRadius: "10px", background: "var(--white)", color: "var(--green-forest)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "800", fontSize: "1rem", boxShadow: "var(--shadow-sm)" }}>
+                  03
+                </div>
               </div>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: "800", color: "var(--text-primary)", marginBottom: "0.5rem", fontFamily: "var(--font-heading)" }}>
-                Field Action & Citizen Sign-Off
-              </h3>
-              <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: "1.55" }}>
-                Engineers resolve the issue and submit proof. The ticket is only closed once the citizen verifies satisfaction.
-              </p>
+              <div style={{ padding: "1.5rem 1.75rem 1.75rem" }}>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: "800", color: "var(--text-primary)", marginBottom: "0.5rem", fontFamily: "var(--font-heading)" }}>
+                  Field Action & Citizen Sign-Off
+                </h3>
+                <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: "1.55", margin: 0 }}>
+                  Engineers resolve the issue and submit proof. The ticket is only closed once the citizen verifies satisfaction.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 10 DEPARTMENTS GRID ── */}
-      <section style={{ maxWidth: "1320px", margin: "0 auto", padding: "4rem 1.5rem" }}>
+      <section style={{ maxWidth: "100%", margin: "0 auto", padding: "4rem 2.5rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "2rem", flexWrap: "wrap", gap: "1rem" }}>
           <div>
             <div style={{ fontSize: "0.75rem", fontWeight: "700", color: "var(--green-primary)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.35rem" }}>
@@ -372,27 +415,35 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.25rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "1.25rem" }}>
           {DEPARTMENTS.map((dept, i) => {
             const Icon = dept.icon;
             return (
               <div 
                 key={i} 
                 className="card card-hover"
-                style={{ padding: "1.5rem", border: "1px solid var(--border)", background: "var(--white)", cursor: "pointer" }}
+                style={{ padding: 0, overflow: "hidden", border: "1px solid var(--border)", background: "var(--white)", cursor: "pointer" }}
                 onClick={() => navigate("/citizen/grievance/new")}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.75rem" }}>
-                  <div style={{ width: "38px", height: "38px", borderRadius: "10px", background: "var(--green-pale)", color: "var(--green-primary)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <Icon size={20} />
+                <div style={{ position: "relative", height: "130px" }}>
+                  <img
+                    src={dept.image}
+                    alt={dept.name}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,83,45,0.08) 0%, rgba(20,83,45,0.72) 100%)" }} />
+                  <div style={{ position: "absolute", bottom: "0.75rem", left: "1rem", width: "36px", height: "36px", borderRadius: "10px", background: "var(--white)", color: "var(--green-primary)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "var(--shadow-sm)" }}>
+                    <Icon size={18} />
                   </div>
-                  <h4 style={{ fontSize: "0.98rem", fontWeight: "800", color: "var(--text-primary)", fontFamily: "var(--font-heading)" }}>
+                </div>
+                <div style={{ padding: "1.15rem 1.35rem 1.35rem" }}>
+                  <h4 style={{ fontSize: "1rem", fontWeight: "800", color: "var(--text-primary)", fontFamily: "var(--font-heading)", margin: "0 0 0.35rem 0" }}>
                     {dept.name}
                   </h4>
+                  <p style={{ fontSize: "0.82rem", color: "var(--text-secondary)", lineHeight: "1.45", margin: 0 }}>
+                    {dept.sub}
+                  </p>
                 </div>
-                <p style={{ fontSize: "0.82rem", color: "var(--text-secondary)", lineHeight: "1.4" }}>
-                  {dept.sub}
-                </p>
               </div>
             );
           })}
@@ -400,8 +451,8 @@ export default function HomePage() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{ backgroundColor: "var(--green-deep)", color: "#FFFFFF", padding: "3rem 1.5rem 2rem", borderTop: "1px solid rgba(255,255,255,0.1)" }}>
-        <div style={{ maxWidth: "1320px", margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1.5rem" }}>
+      <footer style={{ backgroundColor: "var(--green-deep)", color: "#FFFFFF", padding: "3rem 2.5rem 2rem", borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+        <div style={{ maxWidth: "100%", margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1.5rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
             <div style={{ width: "32px", height: "32px", background: "var(--green-primary)", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Shield size={18} color="#FFFFFF" />

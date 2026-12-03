@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext, useMemo } from "react";
 import { AuthContext } from "../context/AuthContext";
+import { CIVIC_IMAGES } from "../constants/civicImages";
 import AIAdminAssistant from "./AIAdminAssistant";
 import GISMap from "./GISMap";
 import SLACountdownBadge from "./SLACountdownBadge";
@@ -558,40 +559,69 @@ export default function AdminDashboard() {
 
   return (
     <div>
-      {/* Top Header matching Figma Frame 5 */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.75rem", flexWrap: "wrap", gap: "1rem" }}>
-        <div>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", padding: "0.25rem 0.65rem", backgroundColor: "var(--green-pale)", border: "1px solid var(--green-border)", borderRadius: "var(--radius-full)", fontSize: "0.74rem", fontWeight: "700", color: "var(--green-forest)", marginBottom: "0.4rem" }}>
-            <Building2 size={12} />
-            <span>Central Municipal Zone • New Delhi | Live Dispatch Monitoring</span>
+      {/* Top Municipal Command Banner */}
+      <div
+        style={{
+          position: "relative",
+          borderRadius: "var(--radius-xl)",
+          overflow: "hidden",
+          border: "1px solid var(--border)",
+          backgroundColor: "var(--white)",
+          marginBottom: "1.5rem",
+          boxShadow: "var(--shadow-sm)",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url('${CIVIC_IMAGES.delhiSkyline}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center 35%",
+            opacity: 0.18,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.9) 55%, rgba(240,253,244,0.72) 100%)",
+          }}
+        />
+        <div style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1.5rem 1.75rem", flexWrap: "wrap", gap: "1rem" }}>
+          <div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", padding: "0.25rem 0.7rem", backgroundColor: "var(--green-pale)", border: "1px solid var(--green-border)", borderRadius: "var(--radius-full)", fontSize: "0.74rem", fontWeight: "700", color: "var(--green-forest)", marginBottom: "0.45rem" }}>
+              <Building2 size={12} />
+              <span>Central Municipal Zone • New Delhi | Live Dispatch Monitoring</span>
+            </div>
+            <h2 style={{ fontSize: "1.85rem", color: "var(--text-primary)", fontWeight: "800", fontFamily: "var(--font-heading)", letterSpacing: "-0.02em", margin: 0 }}>
+              Admin Operations Console & 24h SLA Command
+            </h2>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.92rem", marginTop: "0.25rem", marginBottom: 0 }}>
+              Assign municipal field crews, enforce strict 24-hour SLAs with automated escalations, and audit end-to-end city resolutions.
+            </p>
           </div>
-          <h2 style={{ fontSize: "1.85rem", color: "var(--text-primary)", fontWeight: "800", fontFamily: "var(--font-heading)", letterSpacing: "-0.02em" }}>
-            Admin Operations Console & 24h SLA Command
-          </h2>
-          <p style={{ color: "var(--text-secondary)", fontSize: "0.92rem", marginTop: "0.15rem" }}>
-            Assign municipal field crews, enforce strict 24-hour SLAs with automated escalations, and audit end-to-end city resolutions.
-          </p>
-        </div>
 
-        <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
-          <button 
-            className="btn btn-secondary btn-sm"
-            onClick={() => { fetchDashboardData(); fetchSlaOverview(); }}
-            title="Reload live telemetry from database"
-          >
-            <RefreshCw size={14} />
-            <span>Refresh Telemetry</span>
-          </button>
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+            <button 
+              className="btn btn-secondary btn-sm"
+              onClick={() => { fetchDashboardData(); fetchSlaOverview(); }}
+              title="Reload live telemetry from database"
+            >
+              <RefreshCw size={14} />
+              <span>Refresh Telemetry</span>
+            </button>
 
-          <button 
-            className="btn btn-primary btn-sm" 
-            onClick={handleClusterDuplicates} 
-            disabled={clustering}
-            title="Scan complaint vectors for duplicates"
-          >
-            <Layers size={15} />
-            <span>{clustering ? "Scanning Embeddings..." : "Run FAISS Vector Clustering"}</span>
-          </button>
+            <button 
+              className="btn btn-primary btn-sm" 
+              onClick={handleClusterDuplicates} 
+              disabled={clustering}
+              title="Scan complaint vectors for duplicates"
+            >
+              <Layers size={15} />
+              <span>{clustering ? "Scanning Embeddings..." : "Run FAISS Vector Clustering"}</span>
+            </button>
+          </div>
         </div>
       </div>
 

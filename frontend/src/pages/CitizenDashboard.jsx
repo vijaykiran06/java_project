@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext, useMemo } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { Link, useLocation } from "react-router-dom";
+import { CIVIC_IMAGES } from "../constants/civicImages";
 import GrievanceTimeline from "../components/GrievanceTimeline";
 import SLACountdownBadge from "../components/SLACountdownBadge";
 import {
@@ -158,49 +159,125 @@ export default function CitizenDashboard() {
 
   return (
     <div>
-      {/* ── WELCOME HEADER (Figma Frame 2) ── */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.75rem", flexWrap: "wrap", gap: "1rem" }}>
-        <div>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", padding: "0.25rem 0.65rem", backgroundColor: "var(--green-pale)", border: "1px solid var(--green-border)", borderRadius: "var(--radius-full)", fontSize: "0.74rem", fontWeight: "700", color: "var(--green-forest)", marginBottom: "0.4rem" }}>
-            <Sparkles size={12} color="var(--green-primary)" />
-            <span>National Civic Grievance & Service Portal</span>
+      {/* ── WELCOME HEADER WITH CIVIC SKYLINE BACKDROP (Figma Frame 2) ── */}
+      <div
+        style={{
+          position: "relative",
+          borderRadius: "var(--radius-xl)",
+          overflow: "hidden",
+          border: "1px solid var(--border)",
+          backgroundColor: "var(--white)",
+          marginBottom: "1.5rem",
+          boxShadow: "var(--shadow-sm)",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url('${CIVIC_IMAGES.delhiSkyline}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center 40%",
+            opacity: 0.16,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.9) 55%, rgba(240,253,244,0.75) 100%)",
+          }}
+        />
+        <div style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1.5rem 1.75rem", flexWrap: "wrap", gap: "1rem" }}>
+          <div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", padding: "0.25rem 0.65rem", backgroundColor: "var(--green-pale)", border: "1px solid var(--green-border)", borderRadius: "var(--radius-full)", fontSize: "0.74rem", fontWeight: "700", color: "var(--green-forest)", marginBottom: "0.45rem" }}>
+              <Sparkles size={12} color="var(--green-primary)" />
+              <span>National Civic Grievance & Service Portal</span>
+            </div>
+            <h1 style={{ fontFamily: "var(--font-heading)", fontSize: "1.95rem", fontWeight: 800, color: "var(--green-deep)", letterSpacing: "-0.03em", margin: 0 }}>
+              Citizen Grievance & Service Portal
+            </h1>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.92rem", marginTop: "0.2rem", marginBottom: 0 }}>
+              Welcome back, <strong>{user?.name || "Citizen"}</strong> • {user?.zone || "Zone 1"} Connected • 24h SLA Guarantee Active
+            </p>
           </div>
-          <h1 style={{ fontFamily: "var(--font-heading)", fontSize: "2rem", fontWeight: 800, color: "var(--green-deep)", letterSpacing: "-0.03em" }}>
-            Citizen Grievance & Service Portal
-          </h1>
-          <p style={{ color: "var(--text-secondary)", fontSize: "0.92rem", marginTop: "0.2rem" }}>
-            Welcome back, <strong>{user?.name || "Citizen"}</strong> • Ward Jurisdiction Connected • 24h SLA Guarantee Active
-          </p>
+
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+            <button 
+              onClick={fetchGrievances} 
+              className="btn btn-secondary btn-sm"
+              title="Reload active grievance records"
+            >
+              <RefreshCw size={14} />
+              <span>Refresh Status</span>
+            </button>
+
+            <Link 
+              to="/profile" 
+              className="btn btn-outline btn-sm"
+              title="My Citizen Profile & Settings"
+            >
+              <User size={14} />
+              <span>My Profile</span>
+            </Link>
+
+            <Link 
+              to="/citizen/grievance/new" 
+              className="btn btn-primary btn-sm"
+              style={{ boxShadow: "var(--shadow-green)" }}
+            >
+              <PlusCircle size={15} />
+              <span>+ Report New Grievance</span>
+            </Link>
+          </div>
         </div>
+      </div>
 
-        <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
-          <button 
-            onClick={fetchGrievances} 
-            className="btn btn-secondary btn-sm"
-            title="Reload active grievance records"
+      {/* ── REAL-WORLD CIVIC SERVICES QUICK STRIP ── */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem", marginBottom: "1.5rem" }}>
+        {[
+          { title: "Water Supply & Drainage", dept: "Delhi Jal Board", img: CIVIC_IMAGES.waterSupply },
+          { title: "Roads & Pothole Repair", dept: "Public Works (PWD)", img: CIVIC_IMAGES.publicWorks },
+          { title: "Sanitation & Waste", dept: "Municipal Sanitation", img: CIVIC_IMAGES.sanitation },
+          { title: "Streetlights & Power", dept: "BSES / Municipal Power", img: CIVIC_IMAGES.electricity },
+        ].map((item, idx) => (
+          <Link
+            key={idx}
+            to="/citizen/grievance/new"
+            style={{
+              position: "relative",
+              height: "96px",
+              borderRadius: "var(--radius-lg)",
+              overflow: "hidden",
+              border: "1px solid var(--border)",
+              display: "flex",
+              alignItems: "flex-end",
+              textDecoration: "none",
+              boxShadow: "var(--shadow-xs)",
+            }}
           >
-            <RefreshCw size={14} />
-            <span>Refresh Status</span>
-          </button>
-
-          <Link 
-            to="/profile" 
-            className="btn btn-outline btn-sm"
-            title="My Citizen Profile & Settings"
-          >
-            <User size={14} />
-            <span>My Profile</span>
+            <img
+              src={item.img}
+              alt={item.title}
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: "linear-gradient(180deg, rgba(20,83,45,0.15) 0%, rgba(20,83,45,0.88) 100%)",
+              }}
+            />
+            <div style={{ position: "relative", padding: "0.75rem 1rem", color: "#FFFFFF", width: "100%" }}>
+              <div style={{ fontSize: "0.68rem", fontWeight: 700, color: "#BBF7D0", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                {item.dept}
+              </div>
+              <div style={{ fontFamily: "var(--font-heading)", fontSize: "0.9rem", fontWeight: 800 }}>
+                {item.title}
+              </div>
+            </div>
           </Link>
-
-          <Link 
-            to="/citizen/grievance/new" 
-            className="btn btn-primary btn-sm"
-            style={{ boxShadow: "var(--shadow-green)" }}
-          >
-            <PlusCircle size={15} />
-            <span>+ Report New Grievance</span>
-          </Link>
-        </div>
+        ))}
       </div>
 
       {/* ── AI FAST-TRACK BANNER (Figma Frame 2 Node 1:81) ── */}

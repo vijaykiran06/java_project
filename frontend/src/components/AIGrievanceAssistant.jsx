@@ -3,6 +3,7 @@ import { AuthContext } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
 import GrievancePreviewCard from "./GrievancePreviewCard";
 import FormattedMessage from "./FormattedMessage";
+import { CIVIC_IMAGES } from "../constants/civicImages";
 import { 
   Bot, 
   Send, 
@@ -269,7 +270,7 @@ export default function AIGrievanceAssistant() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem", flexWrap: "wrap", gap: "0.75rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
           <Link 
-            to="/" 
+            to="/dashboard" 
             className="btn btn-secondary btn-sm"
             style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", padding: "0.45rem 0.8rem", color: "var(--text-secondary)" }}
           >
@@ -395,7 +396,7 @@ export default function AIGrievanceAssistant() {
               <Eye size={17} />
               <span>View Registered Grievance</span>
             </button>
-            <button className="btn btn-secondary btn-lg" onClick={() => navigate("/")}>
+            <button className="btn btn-secondary btn-lg" onClick={() => navigate("/dashboard")}>
               <LayoutDashboard size={17} />
               <span>Return to Dashboard</span>
             </button>
@@ -569,6 +570,26 @@ export default function AIGrievanceAssistant() {
 
           {/* Right Guidance Sidebar */}
           <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }} className="assistant-sidebar-panel">
+            {/* Municipal Dispatch Visual Card */}
+            <div className="card" style={{ padding: 0, overflow: "hidden", border: "1px solid var(--border)", background: "var(--white)" }}>
+              <div style={{ position: "relative", height: "120px" }}>
+                <img
+                  src={CIVIC_IMAGES.cityGrid}
+                  alt="Municipal Dispatch Grid"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,83,45,0.1) 0%, rgba(20,83,45,0.88) 100%)" }} />
+                <div style={{ position: "absolute", bottom: "0.75rem", left: "1rem", right: "1rem", color: "#FFFFFF" }}>
+                  <div style={{ fontSize: "0.68rem", fontWeight: 700, color: "#BBF7D0", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                    New Delhi Civic Grid
+                  </div>
+                  <div style={{ fontFamily: "var(--font-heading)", fontSize: "0.95rem", fontWeight: 800 }}>
+                    Direct Ward-Level AI Dispatch
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* 24-Hour SLA Guarantee Card */}
             <div className="card" style={{ padding: "1.5rem", border: "1px solid var(--green-border)", background: "var(--white)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.75rem" }}>

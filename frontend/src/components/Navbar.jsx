@@ -66,8 +66,8 @@ export default function Navbar() {
           {user.role === "CITIZEN" && (
             <>
               <Link
-                to="/"
-                className={`nav-tab ${location.pathname === "/" ? "active" : ""}`}
+                to="/dashboard"
+                className={`nav-tab ${location.pathname === "/dashboard" ? "active" : ""}`}
               >
                 <LayoutDashboard size={17} />
                 <span>My Grievances</span>
@@ -85,8 +85,8 @@ export default function Navbar() {
 
           {user.role === "OFFICER" && (
             <Link
-              to="/"
-              className={`nav-tab ${location.pathname === "/" ? "active" : ""}`}
+              to="/dashboard"
+              className={`nav-tab ${location.pathname === "/dashboard" ? "active" : ""}`}
             >
               <LayoutDashboard size={17} />
               <span>Officer Case Board</span>
@@ -95,8 +95,8 @@ export default function Navbar() {
 
           {(user.role === "SUPER_ADMIN" || user.role === "DEPARTMENT_ADMIN") && (
             <Link
-              to="/"
-              className={`nav-tab ${location.pathname === "/" ? "active" : ""}`}
+              to="/dashboard"
+              className={`nav-tab ${location.pathname === "/dashboard" ? "active" : ""}`}
             >
               <LayoutDashboard size={17} />
               <span>Operations Console</span>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext, useMemo } from "react";
 import { AuthContext } from "../context/AuthContext";
+import { CIVIC_IMAGES } from "../constants/civicImages";
 import GrievanceTimeline from "./GrievanceTimeline";
 import SLACountdownBadge from "./SLACountdownBadge";
 import { 
@@ -195,29 +196,58 @@ export default function OfficerDashboard() {
 
   return (
     <div>
-      {/* Header Bar */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.75rem", flexWrap: "wrap", gap: "1rem" }}>
-        <div>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", padding: "0.25rem 0.65rem", backgroundColor: "var(--bg-subtle)", border: "1px solid var(--border-color)", borderRadius: "6px", fontSize: "0.74rem", fontWeight: "700", color: "var(--deep-navy)", marginBottom: "0.4rem" }}>
-            <Building2 size={12} color="var(--primary-emerald)" />
-            <span>Authorized Department Official Portal</span>
+      {/* Header Banner */}
+      <div
+        style={{
+          position: "relative",
+          borderRadius: "var(--radius-xl)",
+          overflow: "hidden",
+          border: "1px solid var(--border)",
+          backgroundColor: "var(--white)",
+          marginBottom: "1.5rem",
+          boxShadow: "var(--shadow-sm)",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url('${CIVIC_IMAGES.fieldEngineer}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            opacity: 0.16,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.9) 55%, rgba(240,253,244,0.75) 100%)",
+          }}
+        />
+        <div style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1.5rem 1.75rem", flexWrap: "wrap", gap: "1rem" }}>
+          <div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", padding: "0.25rem 0.65rem", backgroundColor: "var(--green-pale)", border: "1px solid var(--green-border)", borderRadius: "var(--radius-full)", fontSize: "0.74rem", fontWeight: "700", color: "var(--green-forest)", marginBottom: "0.4rem" }}>
+              <Building2 size={12} color="var(--green-primary)" />
+              <span>Authorized Department Official Portal</span>
+            </div>
+            <h2 style={{ fontSize: "1.85rem", color: "var(--text-primary)", fontWeight: "800", fontFamily: "var(--font-heading)", letterSpacing: "-0.02em", margin: 0 }}>
+              Department Officer Case Board
+            </h2>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.92rem", marginTop: "0.2rem", marginBottom: 0 }}>
+              Oversee assigned civic cases, record field inspection progress notes, and submit resolutions for citizen verification.
+            </p>
           </div>
-          <h2 style={{ fontSize: "1.85rem", color: "var(--deep-navy)", fontWeight: "800", letterSpacing: "-0.02em" }}>
-            Department Officer Case Board
-          </h2>
-          <p style={{ color: "var(--text-secondary)", fontSize: "0.92rem", marginTop: "0.15rem" }}>
-            Oversee assigned civic cases, record field inspection progress notes, and submit resolutions for citizen verification.
-          </p>
-        </div>
 
-        <button 
-          onClick={fetchOfficerGrievances} 
-          className="btn btn-secondary btn-sm"
-          style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
-        >
-          <RefreshCw size={14} />
-          <span>Refresh Queue</span>
-        </button>
+          <button 
+            onClick={fetchOfficerGrievances} 
+            className="btn btn-secondary btn-sm"
+            style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+          >
+            <RefreshCw size={14} />
+            <span>Refresh Queue</span>
+          </button>
+        </div>
       </div>
 
       {/* KPI Stats Grid */}

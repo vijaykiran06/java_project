@@ -1,6 +1,7 @@
 import React, { useState, useContext, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import { CIVIC_IMAGES } from "../constants/civicImages";
 import {
   User,
   Mail,
@@ -149,12 +150,12 @@ export default function ProfilePage() {
   const roleMeta = getRoleBadge(user?.role);
 
   return (
-    <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0.5rem 0 3rem" }}>
+    <div style={{ maxWidth: "100%", margin: "0 auto", padding: "0.25rem 0 3rem" }}>
       {/* ── BREADCRUMB & HEADER BAR ── */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", flexWrap: "wrap", gap: "1rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
           <Link
-            to="/"
+            to="/dashboard"
             className="btn btn-secondary btn-sm"
             style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", padding: "0.45rem 0.8rem", color: "var(--text-secondary)" }}
           >
@@ -189,14 +190,27 @@ export default function ProfilePage() {
       <div
         className="card"
         style={{
-          padding: "2rem 2.25rem",
+          padding: 0,
           marginBottom: "1.75rem",
           backgroundColor: "var(--white)",
           border: "1.5px solid var(--border)",
           boxShadow: "var(--shadow-sm)",
-          borderRadius: "var(--radius-xl)"
+          borderRadius: "var(--radius-xl)",
+          overflow: "hidden"
         }}
       >
+        <div style={{ height: "90px", position: "relative", overflow: "hidden", borderBottom: "1px solid var(--border)" }}>
+          <img
+            src={CIVIC_IMAGES.civicBuildings}
+            alt="Municipal Civic Portal"
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(20,83,45,0.82) 0%, rgba(22,101,52,0.55) 60%, rgba(21,128,61,0.35) 100%)" }} />
+          <div style={{ position: "absolute", bottom: "0.75rem", left: "2.25rem", color: "#FFFFFF", fontSize: "0.76rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
+            National Civic Registry • Verified Citizen Jurisdiction
+          </div>
+        </div>
+        <div style={{ padding: "1.75rem 2.25rem 2rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1.5rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
             {/* User Avatar Circle */}
@@ -329,6 +343,7 @@ export default function ProfilePage() {
               IND-DEL-2026-0{user?.id || 1}
             </div>
           </div>
+        </div>
         </div>
       </div>
 

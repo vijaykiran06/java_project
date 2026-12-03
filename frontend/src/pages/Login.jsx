@@ -21,7 +21,7 @@ export default function Login() {
     setLoading(true);
     try {
       await login(email, password);
-      navigate("/");
+      navigate("/dashboard");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -36,7 +36,7 @@ export default function Login() {
     setError("");
     try {
       await login(demoEmail, "password123");
-      navigate("/");
+      navigate("/dashboard");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -64,8 +64,8 @@ export default function Login() {
         {/* Background texture */}
         <div style={{
           position: "absolute", inset: 0,
-          backgroundImage: "url('https://images.unsplash.com/photo-1529688264445-5b48bfe33ede?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
-          backgroundSize: "cover", backgroundPosition: "center", opacity: 0.08
+          backgroundImage: "url('https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1400&q=80')",
+          backgroundSize: "cover", backgroundPosition: "center", opacity: 0.22
         }} />
 
         {/* Grid overlay */}

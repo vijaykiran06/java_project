@@ -31,38 +31,23 @@ const DashboardRouter = () => {
   return <CitizenDashboard />;
 };
 
-/* Root redirect: authenticated → dashboard, else → homepage */
-const RootRedirect = () => {
-  const { token, loading } = useContext(AuthContext);
-  if (loading) return null;
-  if (token) return (
-    <ProtectedRoute>
-      <DashboardRouter />
-    </ProtectedRoute>
-  );
-  return <Navigate to="/home" replace />;
-};
-
 function AppContent() {
-  const { token } = useContext(AuthContext);
-
   return (
     <Routes>
       {/* Public routes — no Navbar */}
+      <Route path="/" element={<HomePage />} />
       <Route path="/home" element={<HomePage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
       {/* Authenticated routes — with Navbar */}
-      <Route path="/" element={
-        token ? (
-          <div className="app-container">
-            <Navbar />
-            <main className="main-content">
-              <ProtectedRoute><DashboardRouter /></ProtectedRoute>
-            </main>
-          </div>
-        ) : <Navigate to="/home" replace />
+      <Route path="/dashboard" element={
+        <div className="app-container">
+          <Navbar />
+          <main className="main-content">
+            <ProtectedRoute><DashboardRouter /></ProtectedRoute>
+          </main>
+        </div>
       } />
       <Route path="/citizen/grievance/new" element={
         <div className="app-container">
@@ -104,7 +89,7 @@ class ErrorBoundary extends React.Component {
             An unexpected error occurred. You can safely return to your dashboard.
           </p>
           <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center" }}>
-            <button className="btn btn-primary" onClick={() => { this.setState({ hasError: false }); window.location.href = "/"; }}>
+            <button className="btn btn-primary" onClick={() => { this.setState({ hasError: false }); window.location.href = "/dashboard"; }}>
               Return to Dashboard
             </button>
             <button className="btn btn-secondary" onClick={() => window.location.reload()}>
